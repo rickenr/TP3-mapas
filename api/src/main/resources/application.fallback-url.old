@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: api-clientes
+  datasource:
+    url: jdbc:mysql://localhost:3306/utn?useSSL=false&serverTimezone=UTC
+    username: root
+    password: Netibm01@mysql
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.MySQLDialect
+
+dolar:
+  api:
+    url: https://dolarapi.com/v1/dolares/bolsa
+    fallback-venta: 1450.00    # <-- valor fijo si la API no responde
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

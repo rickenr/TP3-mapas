@@ -1,0 +1,45 @@
+package com.client.api.dolar;
+
+import com.client.api.exception.DolarApiException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
+
+@Component
+public class DolarClient {
+
+    private static final Logger log = LoggerFactory.getLogger(DolarClient.class);
+
+    private final RestClient restClient;
+    private final String dolarUrl;
+    private final Double fallbackVenta;
+
+    public DolarClient(
+            RestClient.Builder restClientBuilder,
+            @Value("${dolar.api.url}") String dolarUrl,
+            @Value("${dolar.api.fallback-venta}") Double fallbackVenta) {
+        this.restClient = restClientBuilder.build();
+        this.dolarUrl = dolarUrl;
+        this.fallbackVenta = fallbackVenta;
+    }
+
+    public Dolar getDolarMep() {
+        try {
+            return restClient.get()
+                .uri(dolarUrl)
+                .accept(MediaType.APPLICATION_JSON)
+                .retrieve()
+                .body(Dolar.class);
+        } catch (RestClientException ex) {
+            log.warn("No se pudo obtener la cotizacion del dolar MEP. Usando valor de fallback: {}", fallbackVenta);
+            Dolar fallback = new Dolar();
+            fallback.setNombre("Dolar MEP");
+            fallback.setVenta(fallbackVenta);
+            return fallback;
+        }
+    }
+}

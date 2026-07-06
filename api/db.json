@@ -1,0 +1,20 @@
+{
+  "empresa": "TecnoStore",
+  "fecha_actualizacion": "2026-05-11",
+  "productos": [
+    {
+      "id": 101,
+      "nombre": "Laptop Pro 15",
+      "precio": 1200.50,
+      "en_stock": true,
+      "etiquetas": ["electronica", "computo"]
+    },
+    {
+      "id": 102,
+      "nombre": "Mouse Inalámbrico",
+      "precio": 25.00,
+      "en_stock": false,
+      "etiquetas": null
+    }
+  ]
+}

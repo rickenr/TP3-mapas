@@ -1,0 +1,187 @@
+{
+  "info": {
+    "name": "API Fintech UTN",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear cliente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/clientes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Ana\",\n  \"apellidoORazonSocial\": \"Gomez\",\n  \"documentoOCuit\": \"30111222\",\n  \"direccion\": \"Av. Siempre Viva 742\",\n  \"telefono\": \"1133445566\",\n  \"email\": \"ana.gomez@mail.com\",\n  \"tipoCliente\": \"PERSONA_FISICA\",\n  \"saldoPendiente\": 0,\n  \"activo\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Listar clientes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/clientes"
+      }
+    },
+    {
+      "name": "Crear cuenta USD",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/cuentas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroCuenta\": \"0001-0001\",\n  \"moneda\": \"USD\",\n  \"saldo\": 100,\n  \"clientId\": 1,\n  \"activo\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Listar cuentas",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/cuentas"
+      }
+    },
+    {
+      "name": "Obtener cuenta",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/cuentas/1"
+      }
+    },
+    {
+      "name": "Actualizar cuenta",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/cuentas/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numeroCuenta\": \"0001-0001\",\n  \"moneda\": \"ARS\",\n  \"saldo\": 25000,\n  \"clientId\": 1,\n  \"activo\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Eliminar cuenta",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/cuentas/1"
+      }
+    },
+    {
+      "name": "Cotizacion dolar MEP",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/cotizaciones/dolar-mep"
+      }
+    },
+    {
+      "name": "Crear transaccion",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/transacciones",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clientId\": 1,\n  \"tipo\": \"DEPOSITO\",\n  \"monto\": 5000.0\n}"
+        }
+      }
+    },
+    {
+      "name": "Listar transacciones",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/transacciones"
+      }
+    },
+    {
+      "name": "Banco: Clientes activos (Consigna 1a)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/banco/clientes-activos"
+      }
+    },
+    {
+      "name": "Banco: Nombres completos (Consigna 1b)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/banco/nombres-completos"
+      }
+    },
+    {
+      "name": "Banco: Clientes ordenados (Consigna 1c)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/banco/clientes-ordenados"
+      }
+    },
+    {
+      "name": "Banco: Transacciones de cliente (Consigna 2a)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/banco/transacciones/1"
+      }
+    },
+    {
+      "name": "Banco: Saldos totales (Consigna 2b)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/banco/saldos"
+      }
+    },
+    {
+      "name": "Banco: Cliente mayor saldo (Consigna 2c)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/banco/cliente-mayor-saldo"
+      }
+    },
+    {
+      "name": "Banco: Todos los depositos (Consigna 3a)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/banco/todos-los-depositos"
+      }
+    },
+    {
+      "name": "Banco: Existe transaccion mayor a umbral (Consigna 3b)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/banco/existe-transaccion-mayor?umbral=4000"
+      }
+    },
+    {
+      "name": "Banco: Promedio transacciones (Consigna 3c)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/banco/promedio-transacciones/2"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
